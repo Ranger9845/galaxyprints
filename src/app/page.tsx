@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { listActiveProducts } from "@/lib/repo/products";
 import { formatCents } from "@/lib/money";
 import { POINTS_PER_DOLLAR } from "@/lib/points";
@@ -20,7 +21,7 @@ export default async function Home() {
             your print&apos;s journey from the printer bed to your mailbox.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/shop" className="btn-primary">
+            <Link href="/shop" transitionTypes={["nav-forward"]} className="btn-primary">
               Shop the Catalog
             </Link>
             <Link href="/track" className="btn-outline border-slate-600 bg-transparent text-white hover:bg-white/10">
@@ -61,7 +62,11 @@ export default async function Home() {
       <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-2xl font-bold text-slate-900">Featured Prints</h2>
-          <Link href="/shop" className="text-sm font-semibold text-violet-700 hover:text-violet-800">
+          <Link
+            href="/shop"
+            transitionTypes={["nav-forward"]}
+            className="text-sm font-semibold text-violet-700 hover:text-violet-800"
+          >
             View all →
           </Link>
         </div>
@@ -73,11 +78,14 @@ export default async function Home() {
               <Link
                 key={product.id}
                 href={`/shop/${product.slug}`}
+                transitionTypes={["nav-forward"]}
                 className="card group flex flex-col overflow-hidden p-4 transition-shadow hover:shadow-md"
               >
-                <div className="flex h-32 items-center justify-center rounded-xl bg-slate-50 text-5xl">
-                  {product.imageEmoji}
-                </div>
+                <ViewTransition name={`product-${product.id}`} share="morph">
+                  <div className="flex h-32 items-center justify-center rounded-xl bg-slate-50 text-5xl">
+                    {product.imageEmoji}
+                  </div>
+                </ViewTransition>
                 <h3 className="mt-3 font-semibold text-slate-900 group-hover:text-violet-700">
                   {product.name}
                 </h3>
